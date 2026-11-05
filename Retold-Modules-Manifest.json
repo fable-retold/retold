@@ -589,6 +589,20 @@
 					"Type": "library"
 				},
 				{
+					"Name": "orator-file-service",
+					"Path": "modules/orator/orator-file-service",
+					"Description": "Reusable Orator file service — HTTP Range (206) byte serving behind a host-supplied resolver seam, plus libvips (retold-sharp) Deep Zoom (DZI) tile pyramids with a pre-bake cache and an on-the-fly fallback. The server half of the pict-section-fileview deep-zoom and media story.",
+					"GitHub": "https://github.com/fable-retold/orator-file-service",
+					"Documentation": "https://fable-retold.github.io/orator-file-service/",
+					"RelatedModules": [
+						"orator",
+						"fable-serviceproviderbase",
+						"orator-static-server",
+						"retold-sharp"
+					],
+					"Type": "library"
+				},
+				{
 					"Name": "orator-http-proxy",
 					"Path": "modules/orator/orator-http-proxy",
 					"Description": "HTTP reverse proxy for forwarding requests to backend services through Orator",
@@ -895,6 +909,19 @@
 					"Type": "library"
 				},
 				{
+					"Name": "pict-section-audio",
+					"Path": "modules/pict/pict-section-audio",
+					"Description": "Bespoke audio player section — titled header with cover art, an optional peaks waveform, and a play / seek / time / volume / rate control bar that scrubs over native HTTP Range. Standalone, or the audio lens inside pict-section-fileview.",
+					"GitHub": "https://github.com/fable-retold/pict-section-audio",
+					"Documentation": "https://fable-retold.github.io/pict-section-audio/",
+					"RelatedModules": [
+						"pict",
+						"pict-view",
+						"pict-section-fileview"
+					],
+					"Type": "library"
+				},
+				{
 					"Name": "pict-section-checklist",
 					"Path": "modules/pict/pict-section-checklist",
 					"Description": "Inline-editable, nestable checklists for Pict: leaf checkboxes, per-tier and overall progress, a read-only view, and a pluggable data provider that defaults to in-memory AppData so it works in the browser with no backend.",
@@ -1049,6 +1076,26 @@
 					"Type": "library"
 				},
 				{
+					"Name": "pict-section-fileview",
+					"Path": "modules/pict/pict-section-fileview",
+					"Description": "Universal, embeddable quality file viewer — detects a server-served file’s type and dispatches to a purpose-built lens (text, code, markdown, image, video, audio, PDF, deep-zoom). An orchestrator with a pluggable kind→renderer registry; it owns type detection, the chrome, and child lifecycle, and delegates each media kind to a child section.",
+					"GitHub": "https://github.com/fable-retold/pict-section-fileview",
+					"Documentation": "https://fable-retold.github.io/pict-section-fileview/",
+					"RelatedModules": [
+						"pict",
+						"pict-view",
+						"pict-provider",
+						"pict-section-code",
+						"pict-section-content",
+						"pict-section-image",
+						"pict-section-video",
+						"pict-section-audio",
+						"pict-section-openseadragon",
+						"orator-file-service"
+					],
+					"Type": "library"
+				},
+				{
 					"Name": "pict-section-flow",
 					"Path": "modules/pict/pict-section-flow",
 					"Description": "Flow diagram section for visual workflow and process representations",
@@ -1108,6 +1155,19 @@
 					"GitHub": "https://github.com/fable-retold/pict-section-histogram",
 					"Documentation": "https://fable-retold.github.io/pict-section-histogram/",
 					"RelatedModules": [],
+					"Type": "library"
+				},
+				{
+					"Name": "pict-section-image",
+					"Path": "modules/pict/pict-section-image",
+					"Description": "Responsive image viewer section — fits an image to its stage on phones, tablets, desktops and projected displays, with a Fit / zoom / pan / download toolbar and fullscreen. Standalone, or the ordinary-image lens inside pict-section-fileview.",
+					"GitHub": "https://github.com/fable-retold/pict-section-image",
+					"Documentation": "https://fable-retold.github.io/pict-section-image/",
+					"RelatedModules": [
+						"pict",
+						"pict-view",
+						"pict-section-fileview"
+					],
 					"Type": "library"
 				},
 				{
@@ -1341,6 +1401,19 @@
 						"pict",
 						"pict-view",
 						"orator-authentication"
+					],
+					"Type": "library"
+				},
+				{
+					"Name": "pict-section-video",
+					"Path": "modules/pict/pict-section-video",
+					"Description": "Bespoke responsive video player section — a play / seek / time / volume / rate / fullscreen control bar with poster support, scrubbing over native HTTP Range. Standalone, or the video lens inside pict-section-fileview.",
+					"GitHub": "https://github.com/fable-retold/pict-section-video",
+					"Documentation": "https://fable-retold.github.io/pict-section-video/",
+					"RelatedModules": [
+						"pict",
+						"pict-view",
+						"pict-section-fileview"
 					],
 					"Type": "library"
 				},
