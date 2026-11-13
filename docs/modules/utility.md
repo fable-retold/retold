@@ -56,6 +56,19 @@ npx quack coverage       # Generate coverage report
 
 **npm:** `quackage` - **Version:** 1.0.x
 
+---
+
+### [Retold-Media-Ladder](https://fable-retold.github.io/retold-media-ladder/)
+
+Turns a video file into a private, adaptive-bitrate HLS package: four H.264 rungs on the displayed short side (1080 / 720 / 540 / 360, so portrait clips stay sharp), each a single byte-ranged fMP4, plus a poster, a faststart download and a hashed `package.json`. It reads the source with ffprobe, conforms high frame rates, tone-maps HLG/PQ to SDR, applies an optional D-Log LUT, and strips every identifying tag before the package is finished. Serve the result with `orator-file-service`'s `addPackageRoute` and play it with `pict-section-video` (via `pict-section-fileview`'s `descriptorFromMediaPackage`).
+
+```bash
+npx media-ladder plan   flight.mp4                  # print the plan and the ffmpeg command
+npx media-ladder encode flight.mp4 --out ./packages # -> ./packages/<PackageVersion>/
+```
+
+**npm:** `retold-media-ladder` - **Version:** 1.0.x
+
 ## All Utility Modules
 
 | Module | Description |
@@ -65,3 +78,4 @@ npx quack coverage       # Generate coverage report
 | [manyfest](https://fable-retold.github.io/manyfest/) | JSON manifest for data description, validation, and address-based access |
 | [precedent](https://fable-retold.github.io/precedent/) | Meta-templating engine with pattern-based start/end markers and word tree matching |
 | [quackage](https://fable-retold.github.io/quackage/) | Build tool for browser bundles, testing, and packaging |
+| [retold-media-ladder](https://fable-retold.github.io/retold-media-ladder/) | Adaptive-bitrate HLS packages from video files (ffmpeg, sanitised, hashed) |

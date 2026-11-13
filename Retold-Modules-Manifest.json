@@ -1724,6 +1724,20 @@
 					"Type": "library"
 				},
 				{
+					"Name": "retold-media-ladder",
+					"Path": "modules/utility/retold-media-ladder",
+					"Description": "Adaptive-bitrate HLS packages from video files — ffprobe-driven planning (rungs on the displayed short side, fps conform, HLG/PQ tone-map, D-Log LUT), one-pass ffmpeg encode to fMP4 single_file H.264 rungs, poster, faststart download, a metadata sanitise gate and a hashed package.json. A `media-ladder` CLI plus fable-serviceproviderbase services; the encoder half of the orator-file-service / pict-section-fileview media story.",
+					"GitHub": "https://github.com/fable-retold/retold-media-ladder",
+					"Documentation": "https://fable-retold.github.io/retold-media-ladder/",
+					"RelatedModules": [
+						"fable-serviceproviderbase",
+						"orator-file-service",
+						"pict-section-fileview",
+						"pict-section-video"
+					],
+					"Type": "library"
+				},
+				{
 					"Name": "retold-sample-data",
 					"Path": "modules/utility/retold-sample-data",
 					"Description": "Sample data and schemas for the Retold bookstore test harness",

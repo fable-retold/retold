@@ -1,9 +1,9 @@
 {
 	"metadata": {
-		"generated": "2026-11-02",
+		"generated": "2026-11-13",
 		"description": "In-ecosystem dependency graph for the Retold module suite",
-		"totalModules": 340,
-		"totalEcosystemPackages": 198,
+		"totalModules": 341,
+		"totalEcosystemPackages": 199,
 		"groups": [
 			"fable",
 			"meadow",
@@ -2095,7 +2095,7 @@
 			"name": "orator-file-service",
 			"group": "orator",
 			"category": "module",
-			"version": "1.0.0",
+			"version": "1.1.0",
 			"description": "Reusable Orator file service: HTTP Range byte serving with a host-supplied resolver seam, plus retold-sharp (libvips) image derivatives and Deep Zoom (DZI) tile pyramids.",
 			"path": "./modules/orator/orator-file-service",
 			"ecosystemProductionDependencyCount": 1,
@@ -2719,7 +2719,7 @@
 			"name": "pict-section-fileview",
 			"group": "pict",
 			"category": "module",
-			"version": "1.0.0",
+			"version": "1.0.1",
 			"description": "A universal, embeddable file viewer: one control that detects a file's type (from a Sluice record or a bare range-served URL) and dispatches it to the right renderer — code, markdown, images (ordinary + enormous), PDF, video and audio — delegating each media kind to a purpose-built child section.",
 			"path": "./modules/pict/pict-section-fileview",
 			"ecosystemProductionDependencyCount": 2,
@@ -2827,7 +2827,7 @@
 			"name": "pict-section-audio",
 			"group": "pict",
 			"category": "module",
-			"version": "1.0.0",
+			"version": "1.0.2",
 			"description": "Pict audio player section — a bespoke audio player (titled header, optional peaks waveform, play/seek/time/volume/rate/download) that scrubs over native HTTP Range. Standalone, or driven as the audio renderer inside pict-section-fileview.",
 			"path": "./modules/pict/pict-section-audio",
 			"ecosystemProductionDependencyCount": 1,
@@ -3106,9 +3106,9 @@
 			"version": "0.0.1",
 			"description": "Sluice: a server-based file depot on the Retold Application Foundation identity kit. Upload a tree of command files (one media URL per line), run a download over the tree, and browse the results in a private, downloadable folder tree.",
 			"path": "./modules/private/sluice",
-			"ecosystemProductionDependencyCount": 10,
+			"ecosystemProductionDependencyCount": 15,
 			"ecosystemDevDependencyCount": 3,
-			"totalExternalDependencyCount": 4,
+			"totalExternalDependencyCount": 5,
 			"totalExternalDevDependencyCount": 2
 		},
 		{
@@ -4034,6 +4034,18 @@
 			"ecosystemDevDependencyCount": 3,
 			"totalExternalDependencyCount": 0,
 			"totalExternalDevDependencyCount": 0
+		},
+		{
+			"name": "retold-media-ladder",
+			"group": "utility",
+			"category": "module",
+			"version": "1.0.0",
+			"description": "Turn a video file into a private, adaptive-bitrate HLS package: probe, plan, one-pass ffmpeg encode (fMP4 single_file H.264 rungs, HLG/PQ tone-map, LUT, fps conform, portrait-aware), poster, faststart download, a metadata sanitise gate and a hashed package.json.",
+			"path": "./modules/utility/retold-media-ladder",
+			"ecosystemProductionDependencyCount": 1,
+			"ecosystemDevDependencyCount": 2,
+			"totalExternalDependencyCount": 0,
+			"totalExternalDevDependencyCount": 2
 		},
 		{
 			"name": "retold-tool-manager",
@@ -8413,6 +8425,12 @@
 		},
 		{
 			"from": "sluice",
+			"to": "orator-file-service",
+			"version": "^1.1.0",
+			"type": "production"
+		},
+		{
+			"from": "sluice",
 			"to": "pict",
 			"version": "^1.0.394",
 			"type": "production"
@@ -8425,14 +8443,44 @@
 		},
 		{
 			"from": "sluice",
+			"to": "pict-section-audio",
+			"version": "^1.0.2",
+			"type": "production"
+		},
+		{
+			"from": "sluice",
 			"to": "pict-section-code",
 			"version": "^1.0.11",
 			"type": "production"
 		},
 		{
 			"from": "sluice",
+			"to": "pict-section-fileview",
+			"version": "^1.0.1",
+			"type": "production"
+		},
+		{
+			"from": "sluice",
+			"to": "pict-section-image",
+			"version": "^1.0.0",
+			"type": "production"
+		},
+		{
+			"from": "sluice",
+			"to": "pict-section-video",
+			"version": "^1.0.0",
+			"type": "production"
+		},
+		{
+			"from": "sluice",
 			"to": "pict-service-commandlineutility",
 			"version": "^1.0.19",
+			"type": "production"
+		},
+		{
+			"from": "sluice",
+			"to": "retold-application-foundation-client",
+			"version": "^1.0.0",
 			"type": "production"
 		},
 		{
@@ -8444,12 +8492,6 @@
 		{
 			"from": "sluice",
 			"to": "retold-faceting-service",
-			"version": "^1.0.0",
-			"type": "production"
-		},
-		{
-			"from": "sluice",
-			"to": "retold-application-foundation-client",
 			"version": "^1.0.0",
 			"type": "production"
 		},
@@ -11616,6 +11658,24 @@
 			"type": "development"
 		},
 		{
+			"from": "retold-media-ladder",
+			"to": "fable-serviceproviderbase",
+			"version": "^3.0.19",
+			"type": "production"
+		},
+		{
+			"from": "retold-media-ladder",
+			"to": "fable",
+			"version": "^3.1.83",
+			"type": "development"
+		},
+		{
+			"from": "retold-media-ladder",
+			"to": "quackage",
+			"version": "^1.3.0",
+			"type": "development"
+		},
+		{
 			"from": "retold-tool-manager",
 			"to": "fable-serviceproviderbase",
 			"version": "^3.0.19",
@@ -12063,6 +12123,7 @@
 			"manyfest",
 			"cumulation",
 			"pict-cruisecontrol",
+			"retold-media-ladder",
 			"retold-tool-manager",
 			"retold-sharp",
 			"retold-sample-data",
@@ -12183,7 +12244,6 @@
 			"fsevents",
 			"pict-meadow-connection-manager",
 			"retold-registry",
-			"orator-file-service",
 			"orator-ssl-proxy",
 			"tidings",
 			"orator-endpoint",
@@ -12191,7 +12251,6 @@
 			"pict-section-equation",
 			"pict-nonlinearconfig",
 			"pict-renderer-graph",
-			"pict-section-video",
 			"pict-externalui",
 			"pict-section-whiteboard",
 			"pict-section-form-host",
@@ -12199,13 +12258,10 @@
 			"pict-section-accordion",
 			"pict-section-formeditor",
 			"pict-provider-keybindings",
-			"pict-section-image",
 			"pict-section-entitymanagement",
 			"pict-section-operation",
 			"pict-section-usermanagement",
-			"pict-section-fileview",
 			"informary",
-			"pict-section-audio",
 			"pict-section-clone",
 			"pict-dataexplorer",
 			"pict-section-upload",
@@ -12243,6 +12299,7 @@
 			"elucidator",
 			"cumulation",
 			"pict-cruisecontrol",
+			"retold-media-ladder",
 			"retold-tool-manager",
 			"retold-sample-data",
 			"manyfest-conversion",
@@ -12251,7 +12308,7 @@
 		"mostDependedUpon": [
 			{
 				"name": "quackage",
-				"dependedUponBy": 155
+				"dependedUponBy": 156
 			},
 			{
 				"name": "pict-docuserve",
@@ -12263,11 +12320,11 @@
 			},
 			{
 				"name": "fable-serviceproviderbase",
-				"dependedUponBy": 88
+				"dependedUponBy": 89
 			},
 			{
 				"name": "fable",
-				"dependedUponBy": 83
+				"dependedUponBy": 84
 			},
 			{
 				"name": "pict-view",
@@ -12330,7 +12387,7 @@
 				"dependedUponBy": 15
 			}
 		],
-		"totalProductionEdges": 820,
-		"totalDevelopmentEdges": 449
+		"totalProductionEdges": 826,
+		"totalDevelopmentEdges": 451
 	}
 }
