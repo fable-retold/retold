@@ -1,8 +1,8 @@
 {
 	"metadata": {
-		"generated": "2026-11-13",
+		"generated": "2026-11-20",
 		"description": "In-ecosystem dependency graph for the Retold module suite",
-		"totalModules": 341,
+		"totalModules": 342,
 		"totalEcosystemPackages": 199,
 		"groups": [
 			"fable",
@@ -25,6 +25,18 @@
 			"ecosystemProductionDependencyCount": 0,
 			"ecosystemDevDependencyCount": 0,
 			"totalExternalDependencyCount": 0,
+			"totalExternalDevDependencyCount": 0
+		},
+		{
+			"name": "retold",
+			"group": "root",
+			"category": "module",
+			"version": "4.0.11",
+			"description": "The pict and fable node ecosystem.",
+			"path": "./.claude/worktrees/zealous-ramanujan-5a7b97",
+			"ecosystemProductionDependencyCount": 16,
+			"ecosystemDevDependencyCount": 2,
+			"totalExternalDependencyCount": 1,
 			"totalExternalDevDependencyCount": 0
 		},
 		{
@@ -2095,7 +2107,7 @@
 			"name": "orator-file-service",
 			"group": "orator",
 			"category": "module",
-			"version": "1.1.0",
+			"version": "1.2.1",
 			"description": "Reusable Orator file service: HTTP Range byte serving with a host-supplied resolver seam, plus retold-sharp (libvips) image derivatives and Deep Zoom (DZI) tile pyramids.",
 			"path": "./modules/orator/orator-file-service",
 			"ecosystemProductionDependencyCount": 1,
@@ -2179,7 +2191,7 @@
 			"name": "orator-authentication",
 			"group": "orator",
 			"category": "module",
-			"version": "1.1.2",
+			"version": "1.2.0",
 			"description": "Orator server-side session authentication (cookie or bearer token) with pluggable authenticators and optional OAuth/OIDC support.",
 			"path": "./modules/orator/orator-authentication",
 			"ecosystemProductionDependencyCount": 1,
@@ -2431,7 +2443,7 @@
 			"name": "pict-section-video",
 			"group": "pict",
 			"category": "module",
-			"version": "1.0.0",
+			"version": "1.1.1",
 			"description": "Pict video player section — a bespoke, responsive video player (play/seek/time/volume/rate/fullscreen) that scrubs over native HTTP Range and renders well on phones, tablets, desktops and projected displays. Standalone, or driven as the video renderer inside pict-section-fileview.",
 			"path": "./modules/pict/pict-section-video",
 			"ecosystemProductionDependencyCount": 1,
@@ -2719,7 +2731,7 @@
 			"name": "pict-section-fileview",
 			"group": "pict",
 			"category": "module",
-			"version": "1.0.1",
+			"version": "1.1.1",
 			"description": "A universal, embeddable file viewer: one control that detects a file's type (from a Sluice record or a bare range-served URL) and dispatches it to the right renderer — code, markdown, images (ordinary + enormous), PDF, video and audio — delegating each media kind to a purpose-built child section.",
 			"path": "./modules/pict/pict-section-fileview",
 			"ecosystemProductionDependencyCount": 2,
@@ -2827,7 +2839,7 @@
 			"name": "pict-section-audio",
 			"group": "pict",
 			"category": "module",
-			"version": "1.0.2",
+			"version": "1.0.3",
 			"description": "Pict audio player section — a bespoke audio player (titled header, optional peaks waveform, play/seek/time/volume/rate/download) that scrubs over native HTTP Range. Standalone, or driven as the audio renderer inside pict-section-fileview.",
 			"path": "./modules/pict/pict-section-audio",
 			"ecosystemProductionDependencyCount": 1,
@@ -3190,10 +3202,10 @@
 			"version": "0.0.1",
 			"description": "Exordium: a fast, offline-first curated browser start page and in-page assistant, built on the Retold Application Foundation identity kit.",
 			"path": "./modules/private/exordium",
-			"ecosystemProductionDependencyCount": 1,
-			"ecosystemDevDependencyCount": 5,
+			"ecosystemProductionDependencyCount": 2,
+			"ecosystemDevDependencyCount": 9,
 			"totalExternalDependencyCount": 6,
-			"totalExternalDevDependencyCount": 4
+			"totalExternalDevDependencyCount": 5
 		},
 		{
 			"name": "retold-application-foundation-server",
@@ -3919,7 +3931,7 @@
 			"name": "quackage",
 			"group": "utility",
 			"category": "module",
-			"version": "1.3.0",
+			"version": "1.3.1",
 			"description": "Building.  Testing.  Quacking.  Reloading.",
 			"path": "./modules/utility/quackage",
 			"ecosystemProductionDependencyCount": 4,
@@ -3962,18 +3974,6 @@
 			"ecosystemDevDependencyCount": 2,
 			"totalExternalDependencyCount": 7,
 			"totalExternalDevDependencyCount": 0
-		},
-		{
-			"name": "credence",
-			"group": "utility",
-			"category": "module",
-			"version": "0.0.1",
-			"description": "A pure, sourced-assertion + confidence-reconciliation core: identify a subject, gather sourced claims, reconcile them into a best-current belief with provenance and certainty.",
-			"path": "./modules/utility/credence",
-			"ecosystemProductionDependencyCount": 1,
-			"ecosystemDevDependencyCount": 1,
-			"totalExternalDependencyCount": 0,
-			"totalExternalDevDependencyCount": 2
 		},
 		{
 			"name": "elucidator",
@@ -4039,8 +4039,8 @@
 			"name": "retold-media-ladder",
 			"group": "utility",
 			"category": "module",
-			"version": "1.0.0",
-			"description": "Turn a video file into a private, adaptive-bitrate HLS package: probe, plan, one-pass ffmpeg encode (fMP4 single_file H.264 rungs, HLG/PQ tone-map, LUT, fps conform, portrait-aware), poster, faststart download, a metadata sanitise gate and a hashed package.json.",
+			"version": "1.0.2",
+			"description": "Turn a video file into a private, adaptive-bitrate HLS package, and push it to a media-ingest server.",
 			"path": "./modules/utility/retold-media-ladder",
 			"ecosystemProductionDependencyCount": 1,
 			"ecosystemDevDependencyCount": 2,
@@ -4084,6 +4084,18 @@
 			"totalExternalDevDependencyCount": 1
 		},
 		{
+			"name": "evidentiary",
+			"group": "utility",
+			"category": "module",
+			"version": "0.0.1",
+			"description": "A pure, sourced-assertion + confidence-reconciliation core: identify a subject, gather sourced claims, reconcile them into a best-current belief with provenance and certainty.",
+			"path": "./modules/utility/evidentiary",
+			"ecosystemProductionDependencyCount": 1,
+			"ecosystemDevDependencyCount": 1,
+			"totalExternalDependencyCount": 0,
+			"totalExternalDevDependencyCount": 2
+		},
+		{
 			"name": "manyfest-conversion",
 			"group": "utility",
 			"category": "module",
@@ -4109,6 +4121,114 @@
 		}
 	],
 	"edges": [
+		{
+			"from": "retold",
+			"to": "fable",
+			"version": "^3.1.75",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "fable-serviceproviderbase",
+			"version": "^3.0.19",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "orator",
+			"version": "^6.1.2",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "orator-serviceserver-restify",
+			"version": "^2.0.11",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict",
+			"version": "^1.0.373",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-application",
+			"version": "^1.0.34",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-docuserve",
+			"version": "^1.4.19",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-router",
+			"version": "^1.0.10",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-section-content",
+			"version": "^1.0.15",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-section-filebrowser",
+			"version": "^1.0.4",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-section-modal",
+			"version": "^1.1.4",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-section-theme",
+			"version": "^1.1.1",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "pict-view",
+			"version": "^1.0.68",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "quackage",
+			"version": "^1.3.0",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "retold-content-system",
+			"version": "^1.0.29",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "retold-remote",
+			"version": "^1.1.0",
+			"type": "production"
+		},
+		{
+			"from": "retold",
+			"to": "indoctrinate",
+			"version": "^1.0.12",
+			"type": "development"
+		},
+		{
+			"from": "retold",
+			"to": "retold-sharp",
+			"version": "^1.0.0",
+			"type": "development"
+		},
 		{
 			"from": "retold",
 			"to": "fable",
@@ -8419,7 +8539,7 @@
 		},
 		{
 			"from": "sluice",
-			"to": "credence",
+			"to": "evidentiary",
 			"version": "^0.0.1",
 			"type": "production"
 		},
@@ -8635,9 +8755,27 @@
 		},
 		{
 			"from": "exordium",
-			"to": "retold-application-foundation-server",
-			"version": "^1.0.2",
+			"to": "orator-file-service",
+			"version": "^1.2.0",
 			"type": "production"
+		},
+		{
+			"from": "exordium",
+			"to": "retold-application-foundation-server",
+			"version": "^1.0.5",
+			"type": "production"
+		},
+		{
+			"from": "exordium",
+			"to": "pict",
+			"version": "^1.0.399",
+			"type": "development"
+		},
+		{
+			"from": "exordium",
+			"to": "pict-application",
+			"version": "^1.0.34",
+			"type": "development"
 		},
 		{
 			"from": "exordium",
@@ -8647,8 +8785,20 @@
 		},
 		{
 			"from": "exordium",
+			"to": "pict-section-fileview",
+			"version": "^1.1.0",
+			"type": "development"
+		},
+		{
+			"from": "exordium",
 			"to": "pict-section-markdowneditor",
 			"version": "^1.0.21",
+			"type": "development"
+		},
+		{
+			"from": "exordium",
+			"to": "pict-section-video",
+			"version": "^1.1.0",
 			"type": "development"
 		},
 		{
@@ -11556,18 +11706,6 @@
 			"type": "development"
 		},
 		{
-			"from": "credence",
-			"to": "fable-serviceproviderbase",
-			"version": "^3.0.19",
-			"type": "production"
-		},
-		{
-			"from": "credence",
-			"to": "quackage",
-			"version": "^1.3.0",
-			"type": "development"
-		},
-		{
 			"from": "elucidator",
 			"to": "fable-serviceproviderbase",
 			"version": "^3.0.19",
@@ -11712,6 +11850,18 @@
 			"type": "development"
 		},
 		{
+			"from": "evidentiary",
+			"to": "fable-serviceproviderbase",
+			"version": "^3.0.19",
+			"type": "production"
+		},
+		{
+			"from": "evidentiary",
+			"to": "quackage",
+			"version": "^1.3.0",
+			"type": "development"
+		},
+		{
 			"from": "manyfest-conversion",
 			"to": "fable",
 			"version": "^3.1.75",
@@ -11775,6 +11925,7 @@
 	"groups": {
 		"root": [
 			"retold-manager",
+			"retold",
 			"retold",
 			"retold",
 			"retold",
@@ -12117,7 +12268,6 @@
 			"precedent",
 			"merquerial",
 			"indoctrinate",
-			"credence",
 			"elucidator",
 			"cachetrax",
 			"manyfest",
@@ -12127,6 +12277,7 @@
 			"retold-tool-manager",
 			"retold-sharp",
 			"retold-sample-data",
+			"evidentiary",
 			"manyfest-conversion",
 			"choreographic"
 		]
@@ -12164,6 +12315,7 @@
 		],
 		"rootNodes": [
 			"retold-manager",
+			"retold",
 			"retold",
 			"retold",
 			"retold",
@@ -12308,39 +12460,39 @@
 		"mostDependedUpon": [
 			{
 				"name": "quackage",
-				"dependedUponBy": 156
+				"dependedUponBy": 157
 			},
 			{
 				"name": "pict-docuserve",
-				"dependedUponBy": 119
+				"dependedUponBy": 120
 			},
 			{
 				"name": "pict",
-				"dependedUponBy": 95
+				"dependedUponBy": 97
 			},
 			{
 				"name": "fable-serviceproviderbase",
-				"dependedUponBy": 89
+				"dependedUponBy": 90
 			},
 			{
 				"name": "fable",
-				"dependedUponBy": 84
+				"dependedUponBy": 85
 			},
 			{
 				"name": "pict-view",
-				"dependedUponBy": 82
+				"dependedUponBy": 83
 			},
 			{
 				"name": "orator",
-				"dependedUponBy": 46
+				"dependedUponBy": 47
 			},
 			{
 				"name": "pict-application",
-				"dependedUponBy": 43
+				"dependedUponBy": 45
 			},
 			{
 				"name": "orator-serviceserver-restify",
-				"dependedUponBy": 42
+				"dependedUponBy": 43
 			},
 			{
 				"name": "pict-provider",
@@ -12348,26 +12500,30 @@
 			},
 			{
 				"name": "pict-section-modal",
-				"dependedUponBy": 30
+				"dependedUponBy": 31
 			},
 			{
 				"name": "pict-router",
-				"dependedUponBy": 24
+				"dependedUponBy": 25
 			},
 			{
 				"name": "pict-section-content",
-				"dependedUponBy": 23
+				"dependedUponBy": 24
 			},
 			{
 				"name": "pict-section-theme",
-				"dependedUponBy": 23
+				"dependedUponBy": 24
+			},
+			{
+				"name": "retold-sharp",
+				"dependedUponBy": 18
 			},
 			{
 				"name": "pict-service-commandlineutility",
 				"dependedUponBy": 18
 			},
 			{
-				"name": "retold-sharp",
+				"name": "indoctrinate",
 				"dependedUponBy": 17
 			},
 			{
@@ -12379,15 +12535,11 @@
 				"dependedUponBy": 17
 			},
 			{
-				"name": "indoctrinate",
-				"dependedUponBy": 16
-			},
-			{
 				"name": "pict-section-filebrowser",
-				"dependedUponBy": 15
+				"dependedUponBy": 16
 			}
 		],
-		"totalProductionEdges": 826,
-		"totalDevelopmentEdges": 451
+		"totalProductionEdges": 843,
+		"totalDevelopmentEdges": 457
 	}
 }

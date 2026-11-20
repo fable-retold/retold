@@ -13503,16 +13503,6 @@
 					]
 				},
 				{
-					"Name": "credence",
-					"Repo": "credence",
-					"Group": "utility",
-					"Branch": "master",
-					"HasDocs": false,
-					"HasCover": false,
-					"Sidebar": [],
-					"DocFiles": []
-				},
-				{
 					"Name": "cumulation",
 					"Repo": "cumulation",
 					"Group": "utility",
@@ -13611,6 +13601,16 @@
 						"retold-catalog.json",
 						"retold-keyword-index.json"
 					]
+				},
+				{
+					"Name": "evidentiary",
+					"Repo": "evidentiary",
+					"Group": "utility",
+					"Branch": "master",
+					"HasDocs": false,
+					"HasCover": false,
+					"Sidebar": [],
+					"DocFiles": []
 				},
 				{
 					"Name": "indoctrinate",
