@@ -65,3 +65,23 @@ Some modules (e.g., Pict, Fable) also use Gulp + Browserify for browser bundles.
 1. Add the repo name to the appropriate array in `Include-Retold-Module-List.sh`
 2. Update `Retold-Modules.md`
 3. The module should follow the same structure: `package.json`, `source/`, `test/`, Mocha TDD tests
+
+## Plansheet and nodes
+
+Read plansheet's docs/architecture/what-plansheet-owns.md before touching runs, nodes, Tasks,
+toolchains or anything release-shaped, in plansheet or its siblings (plansheet-mcp,
+plansheet-node, plansheet-deploy-tool). It wins over every other doc, memory note, catalog text
+and Work Item. Plansheet dispatches { Capability, Action } and never knows what the action does.
+Node recipes and configuration decide which commit ships and what runs where. A person's Review
+pass closes a Work Item. If closing on a deploy comes back, it comes back as generic node work
+(G1, WI #628), never as plansheet code. Do not add plansheet server or client code that branches
+on or maps a capability, action or environment name, compares commits, reads meaning out of a
+deploy or tool log, or moves a record because something shipped. The release code that still does
+is listed in docs/architecture/legacy-release-path.md: change it only to delete it, or to fix a
+defect Steven asks you to fix in what it already does, never to add a check, a behavior or a
+feature, even as a fix. In plansheet, test/Plansheet_boundary_tests.js freezes it: growing a legacy
+file, or adding a release name to any other file under source/, data_model/, bin/, html/ or dev/,
+fails npm test. Only a fix Steven asked for may raise a listed file's number, in the same change,
+and no file is added to the test's lists. A change that shrinks or deletes a listed file lowers its
+number or drops its entry in the same change. If a task seems to need release logic in plansheet,
+stop and ask.
