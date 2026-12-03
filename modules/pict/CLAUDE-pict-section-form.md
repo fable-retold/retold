@@ -60,6 +60,7 @@ The dispatch key `PictForm.InputType` selects how a cell renders and the **defau
 | `Date` / `DateTime` | Date pickers | `DateFormat` |
 | `ReadOnly` | Display-only value (computed by a **solver elsewhere** that assigns to this field's hash — see Solvers below) | — |
 | `Chart` | Chart.js visualization | See "Charts" section |
+| `Visualization` | Interactive, data-bound drawing (SVG / image basis + template overlays); click/drag writes values | See "Visualizations" section |
 | `TabGroupSelector` / `TabSectionSelector` | UI tab switchers | `TabGroupSet`, `TabGroupNames` |
 | `EntityBundleRequest` | Triggers a bundle refresh on change | `AutofillTriggerGroup` |
 
@@ -153,6 +154,17 @@ If you need other helpers, grep `pict-section-form` and `manyfest` for `addExpre
 - The chart is instantiated **once** in `onInputInitialize` and reused on subsequent data changes. Don't expect `addEventListener` on the canvas to be called on every render — the canvas DOM node is stable across renders.
 - If `window.Chart` is not loaded at init time, the provider logs a warning and does **not** retry. Make sure the script tag is present and ordered before the app's bundle.
 - Updating the chart calls `chart.update()` only when the JSON-stringified `data` differs from the previously-applied data. Mutating the data object in place won't trigger an update; replace it.
+
+## Visualizations (`InputType: "Visualization"`)
+
+Reference: [`pict-section-form/docs/input_providers/017-visualization.md`](pict-section-form/docs/input_providers/017-visualization.md); worked example: `example_applications/visualization_form/` (spec in `docs/examples/visualization_form/README.md`). Use it for any drawing bound to form values (timelines, gauges, composition charts, floor plans / diagrams with measured parts), not for ordinary charts (use `Chart`).
+
+- `PictForm.Visualization` = `ViewBox` + `Layers` (`Image` / `SVG` basis, `Template` overlays, each with `VisibleWhen` / `HiddenWhen` / `Media`) + `Panels` (HTML around the drawing) + `Scales` (`Linear`, `Ternary`, `Identity`) + `Geometry` (`Point`, `Vertices`, `Start`/`End`, `Ticks`, optionally `From` a list) + `Regions` (`data-region` / `data-label` keys with `Min`/`Max`/`DesiredMax`/`StatusAddress`/`Input`) + `Variants` + `Interaction.Pick`.
+- Input is declarative: `data-pict-viz-drag="<GeometryHash>"`, `data-pict-viz-select="<value>"`, `data-region="KEY"`. Don't add handlers to drawings; the field's container owns them.
+- **Solvers decide, the drawing shows.** Put classifications, verdicts and visibility flags in section solvers and bind to them; the drawing has no logic of its own.
+- Measured parts: `Regions.Editor: true` lists an input per key of the active variant (a table when static/printed); store the verdict with a solver `X.Check = visualizationregions("InputHash")` so limits live only in the drawing config.
+- Sizing: width = the form cell (`PictForm.Width`), height = `ViewBox` aspect ratio; `Height` caps it (box narrows to fit), `MinWidth` stops text shrinking. Text over lines: `class="pict-viz-halo"`.
+- Works per row in `Tabular` / `RecordSet` groups: addresses become row-relative, instances are keyed `Hash#row`, and `visualizationregions()` in `RecordSetSolvers` reads the row being solved. `Root` nests a drawing's addresses so one config works in a form or a row; `PrintHeight` sizes it on paper.
 
 ## Solvers
 
