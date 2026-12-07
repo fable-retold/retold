@@ -1356,6 +1356,21 @@
 					"Type": "library"
 				},
 				{
+					"Name": "pict-section-surface",
+					"Path": "modules/pict/pict-section-surface",
+					"Description": "A manifest drawn as a phone-ready page of typed panels at a deep-linkable route: a header, a status line, panels in manifest order and a sticky bar, with a poll only while something is in flight. The host brings its panel types and a data provider; the module makes no request of its own.",
+					"GitHub": "https://github.com/fable-retold/pict-section-surface",
+					"Documentation": false,
+					"RelatedModules": [
+						"pict",
+						"pict-view",
+						"pict-provider",
+						"pict-router",
+						"pict-section-theme"
+					],
+					"Type": "library"
+				},
+				{
 					"Name": "pict-section-tabbar",
 					"Path": "modules/pict/pict-section-tabbar",
 					"Description": "Host-agnostic tab-bar UI helper: compact underline tabs with icons, submenu groups, pin zones, and menu/wrap/scroll overflow strategies -- a pure string-builder plus a small runtime, with no framework dependency.",
