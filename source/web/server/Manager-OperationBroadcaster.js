@@ -74,7 +74,14 @@ class ManagerOperationBroadcaster extends libFableServiceProviderBase
 		{
 			let tmpUrl = pRequest.url || '';
 			let tmpPath = tmpUrl.split('?')[0];
-			if (tmpPath !== WS_PATH) { return; }
+			if (tmpPath !== WS_PATH)
+			{
+				// Nothing else on this server takes upgrades. Node has already handed the
+				// socket over with no timeout and no error handler, so close it here: left
+				// alone it stays open for good, and a client reset on it is an uncaught error.
+				pSocket.destroy();
+				return;
+			}
 
 			tmpSelf._wss.handleUpgrade(pRequest, pSocket, pHead, (pWs) =>
 				{
