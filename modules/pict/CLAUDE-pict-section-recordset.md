@@ -72,7 +72,7 @@ For every registered RecordSet, these routes become available:
     // Auto-generated list (used when no manifest)
     "RecordSetListColumns":
     [
-        { "Key": "Title",       "DisplayName": "Title",  "PictDashboard": { "ValueTemplate": "{~D:Record.Data.Title~}" } },
+        { "Key": "Title",       "DisplayName": "Title",  "PictDashboard": { "ValueTemplate": "{~D:Record.Payload.Title~}" } },
         { "Key": "PublishedYear","DisplayName": "Year" }
     ],
 
@@ -89,6 +89,20 @@ For every registered RecordSet, these routes become available:
 ```
 
 Configurations register either at app-init time (under `pict_configuration.DefaultRecordSetConfigurations`, an array) or at runtime via `loadRecordSetConfiguration(config)`.
+
+## Options for refused writes, stale records, markup and app start (1.28.0)
+
+All of these are off by default. Set them in the pict settings for the whole app or, where the table says so, in a recordset's configuration, which wins over the app. The [module README](pict-section-recordset/README.md#options) describes each one in full.
+
+| Option | Set it for | What it does |
+|---|---|---|
+| `RecordSetRejectRefusedWrites` | app or recordset | A save, create or delete that the API refuses counts as failed: the form stays open and a toast says why. Without it the pages carry on as if the write had worked. |
+| `RecordSetReadFreshRecord` | app or recordset | The record page reads from the server every time, and the form works on a copy. Use it together with `RecordSetRejectRefusedWrites`. |
+| `RecordSetEscapeText` | app | Record text is shown as text. Without it, markup in a record is drawn and a script in it runs. A template of your own follows it with `{~RecordText:D:Record.Payload.Title~}` in place of `{~D:Record.Payload.Title~}`. |
+| `RecordSetSkipRouteResolveOnAdd` | app | The app itself opens the address it was started at, for example after a sign-in. Set `RouterSkipRouteResolveOnAdd` too, and call `navigateCurrent()` when the app is ready. |
+| `RecordSetReadSuppressEditButton`, `RecordSetReadSuppressDeleteButton` | app or recordset | Hide the record page's buttons. The server still has to refuse the writes. |
+
+A new app should set the first three. Production apps use this module as it is: a change to it goes behind an option like these, off by default and described in the README.
 
 ## Manifest shape (for dashboards)
 
@@ -109,6 +123,14 @@ A manifest is the same descriptor catalog you'd give pict-section-form, plus opt
         ]
     },
 
+    // Totals and chart series, worked out again after every fetch. RecordSubset is the records on the page.
+    GlobalSolvers:
+    [
+        'AppData.BookSummary.TotalSales = SUM(RecordSubset[].Sales)',
+        'AppData.BookSeries.Dates = OBJECTKEYSTOARRAY(AGGREGATIONHISTOGRAMBYOBJECT(RecordSubset, "Date", "Sales"))',
+        'AppData.BookSeries.Sales = OBJECTVALUESTOARRAY(AGGREGATIONHISTOGRAMBYOBJECT(RecordSubset, "Date", "Sales"))'
+    ],
+
     // Descriptors — same shape as pict-section-form. Two pieces:
     //   PictForm     — drives form-style rendering (KPIs, charts at the top of dashboards)
     //   PictDashboard — drives table-cell rendering (one column per descriptor with PictDashboard)
@@ -117,16 +139,16 @@ A manifest is the same descriptor catalog you'd give pict-section-form, plus opt
         TitleColumn:
         {
             Hash: "TitleColumn", Name: "Title", DataType: "String",
-            PictDashboard: { ValueTemplate: "{~D:Record.Data.Title~}" }
+            PictDashboard: { ValueTemplate: "{~D:Record.Payload.Title~}" }
         },
-        TotalSalesKPI:
+        "BookSummary.TotalSales":
         {
             Hash: "TotalSalesKPI", Name: "Total Sales", DataType: "PreciseNumber",
+            DataAddress: "BookSummary.TotalSales",
             PictForm:
             {
                 Section: "KPIs", Group: "Summary", Row: 1, Width: 3,
-                InputType: "ReadOnly",
-                ValueSolver: `sum(Records, "Data.Sales")`
+                InputType: "PreciseNumberReadOnly"
             }
         },
         SalesTrendChart:
@@ -137,8 +159,8 @@ A manifest is the same descriptor catalog you'd give pict-section-form, plus opt
                 Section: "Charts", Group: "Trends", Row: 1, Width: 12,
                 InputType: "Chart",
                 ChartType: "line",
-                ChartLabelsSolver:    `pluckpath(Records, "Data.Date")`,
-                ChartDatasetsSolvers: [ { Label: "Sales", DataSolver: `pluckpath(Records, "Data.Sales")` } ]
+                ChartLabelsSolver:    "ARRAYCONCAT(BookSeries.Dates)",
+                ChartDatasetsSolvers: [ { Label: "Sales", DataSolver: "ARRAYCONCAT(BookSeries.Sales)" } ]
             }
         }
     }
@@ -148,7 +170,7 @@ A manifest is the same descriptor catalog you'd give pict-section-form, plus opt
 }
 ```
 
-Descriptors with `PictDashboard` become table columns; descriptors with `PictForm` become form/chart inputs at the top of the dashboard. Many descriptors have both.
+Descriptors with `PictDashboard` become table columns; descriptors with `PictForm` become form/chart inputs at the top of the dashboard. Many descriptors have both. [CLAUDE-building-dashboards.md](CLAUDE-building-dashboards.md) builds a whole dashboard, with its form, sections and detail tables.
 
 ### TableCell auto-generation
 
@@ -318,15 +340,14 @@ What providers return from `getRecords` / `getDecoratedRecords`:
 
 ```js
 {
-    Records: [ /* array of records, each shaped like { Data: {...entity fields...}, Payload: {...} } */ ],
-    TotalRecordCount: { Count: 5000 },
-    Offset: 0,
-    PageSize: 250,
+    Records: [ /* the records as the API returns them */ ],
     Facets: { ByField: { /* aggregations */ }, ByRange: { /* range buckets */ } }
 }
 ```
 
-Inside dashboard templates, `Record.Data` is the per-record entity data. `Record.Payload.TableCells` is the resolved cell array for the current render. Use `{~D:Record.Data.FieldName~}` in `PictDashboard.ValueTemplate` to read fields.
+The list and dashboard views put that object under `Records` in one of their own, next to `TotalRecordCount: { Count }`, `Offset`, `PageSize` and `TableCells`. So in `onBeforeRenderList()` the rows are at `Records.Records` and the facets at `Records.Facets`.
+
+Inside a cell's template (`PictDashboard.ValueTemplate`), `Record.Payload` is the record and `Record.Data` is the column (`Key`, `DisplayName` and so on). Use `{~D:Record.Payload.FieldName~}` to read a field. `{~D:Record.Data.FieldName~}` renders nothing.
 
 ## When you're stuck
 
