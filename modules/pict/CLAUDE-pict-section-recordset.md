@@ -72,7 +72,7 @@ For every registered RecordSet, these routes become available:
     // Auto-generated list (used when no manifest)
     "RecordSetListColumns":
     [
-        { "Key": "Title",       "DisplayName": "Title",  "PictDashboard": { "ValueTemplate": "{~D:Record.Payload.Title~}" } },
+        { "Key": "Title",       "DisplayName": "Title",  "PictDashboard": { "ValueTemplate": "{~RecordText:D:Record.Payload.Title~}" } },
         { "Key": "PublishedYear","DisplayName": "Year" }
     ],
 
@@ -98,7 +98,7 @@ All of these are off by default. Set them in the pict settings for the whole app
 |---|---|---|
 | `RecordSetRejectRefusedWrites` | app or recordset | A save, create or delete that the API refuses counts as failed: the form stays open and a toast says why. Without it the pages carry on as if the write had worked. |
 | `RecordSetReadFreshRecord` | app or recordset | The record page reads from the server every time, and the form works on a copy. Use it together with `RecordSetRejectRefusedWrites`. |
-| `RecordSetEscapeText` | app | Record text is shown as text. Without it, markup in a record is drawn and a script in it runs. A template of your own follows it with `{~RecordText:D:Record.Payload.Title~}` in place of `{~D:Record.Payload.Title~}`. |
+| `RecordSetEscapeText` | app | Record text is shown as text on every page of the module (everywhere since 1.28.1), and a filter in a link takes its templates and its input from the app. Without it, markup in a record or a link is drawn and a script in it runs. A template of your own follows it with `{~RecordText:D:Record.Payload.Title~}` in place of `{~D:Record.Payload.Title~}`; inside a script or as a whole address that is [not enough](pict-section-recordset/README.md#templates-of-your-own). |
 | `RecordSetSkipRouteResolveOnAdd` | app | The app itself opens the address it was started at, for example after a sign-in. Set `RouterSkipRouteResolveOnAdd` too, and call `navigateCurrent()` when the app is ready. |
 | `RecordSetReadSuppressEditButton`, `RecordSetReadSuppressDeleteButton` | app or recordset | Hide the record page's buttons. The server still has to refuse the writes. |
 
@@ -139,7 +139,7 @@ A manifest is the same descriptor catalog you'd give pict-section-form, plus opt
         TitleColumn:
         {
             Hash: "TitleColumn", Name: "Title", DataType: "String",
-            PictDashboard: { ValueTemplate: "{~D:Record.Payload.Title~}" }
+            PictDashboard: { ValueTemplate: "{~RecordText:D:Record.Payload.Title~}" }
         },
         "BookSummary.TotalSales":
         {
@@ -200,15 +200,11 @@ The metacontroller exposes these methods on `pict.PictSectionRecordSet`:
 | `getManifest(scope)` | Return the Manyfest instance for a manifest scope. |
 | `generateManifestTableCells(manifest)` | Re-run TableCell generation (call after mutating Descriptors at runtime). |
 
-To add a manifest at runtime (no built-in helper — host code mutates the registry directly):
+To add a manifest at runtime:
 
 ```js
-const tmpRS = pict.PictSectionRecordSet;
-tmpRS.generateManifestTableCells(myManifest);   // populates myManifest.TableCells
-tmpRS.manifestDefinitions[myManifest.Scope] = myManifest;
-tmpRS.manifests[myManifest.Scope] = myManifest.Form
-    ? myManifest
-    : pict.newManyfest(myManifest);
+// Needs a Scope and Descriptors. Makes the TableCells, and registers the manifest under its Scope.
+pict.PictSectionRecordSet.addManifest(myManifest);
 ```
 
 Then register the recordset config that references the manifest hash, and navigate:
@@ -295,7 +291,7 @@ Mirrors the `Filters` + `FilterExperiences` precedent — define the join once, 
 }
 ```
 
-Side defaults keep it light: `Entity`←`RecordSet`, `IDField`←`ID<Entity>`, `DisplayField`←`Name`, `SearchFields`←`[DisplayField]`. There is **no default sort** (alphabetical-by-display surfaces empty values first as blank rows) — set `Sort` on a side to opt in. **`ChipFields`** (array of `string | {Field, Label?, Template?}`) renders extra fields as chips on every picker option/chip *and* in the editor's current-associations list (the disambiguator when the display name isn't unique); it rides the picker's `EntityTags`. **`TableColumns`** (array of `string | {Key, DisplayName?, Template?, DefaultHidden?}`) are the columns of that side's **matrix** record table (defaults to one `DisplayField` column). `DefaultHidden: true` ships a column off-by-default; the matrix's per-table **Columns** chooser lets the user toggle any column on/off, persisted in localStorage via the `ColumnDataProvider` (the same host-overridable seam the list chooser uses, under a `Matrix_<assoc>_<side>` scope).
+Side defaults keep it light: `Entity`←`RecordSet`, `IDField`←`ID<Entity>`, `DisplayField`←`Name`, `SearchFields`←`[DisplayField]`. There is **no default sort** (alphabetical-by-display surfaces empty values first as blank rows) — set `Sort` on a side to opt in. **`ChipFields`** (array of `string | {Field, Label?, Template?}`) renders extra fields as chips on every picker option/chip *and* in the editor's current-associations list (the disambiguator when the display name isn't unique); it rides the picker's `EntityTags`. With `RecordSetEscapeText` on, a chip is text as a whole, so markup in its `Label` or `Template` is shown as text. **`TableColumns`** (array of `string | {Key, DisplayName?, Template?, DefaultHidden?}`) are the columns of that side's **matrix** record table (defaults to one `DisplayField` column). `DefaultHidden: true` ships a column off-by-default; the matrix's per-table **Columns** chooser lets the user toggle any column on/off, persisted in localStorage via the `ColumnDataProvider` (the same host-overridable seam the list chooser uses, under a `Matrix_<assoc>_<side>` scope).
 
 ### Opt in per recordset
 
@@ -347,7 +343,7 @@ What providers return from `getRecords` / `getDecoratedRecords`:
 
 The list and dashboard views put that object under `Records` in one of their own, next to `TotalRecordCount: { Count }`, `Offset`, `PageSize` and `TableCells`. So in `onBeforeRenderList()` the rows are at `Records.Records` and the facets at `Records.Facets`.
 
-Inside a cell's template (`PictDashboard.ValueTemplate`), `Record.Payload` is the record and `Record.Data` is the column (`Key`, `DisplayName` and so on). Use `{~D:Record.Payload.FieldName~}` to read a field. `{~D:Record.Data.FieldName~}` renders nothing.
+Inside a cell's template (`PictDashboard.ValueTemplate`), `Record.Payload` is the record and `Record.Data` is the column (`Key`, `DisplayName` and so on). Use `{~RecordText:D:Record.Payload.FieldName~}` (since 1.28.0) to write a field: as text with `RecordSetEscapeText` on, and as `{~D:Record.Payload.FieldName~}` does without it. `{~D:Record.Data.FieldName~}` renders nothing.
 
 ## When you're stuck
 
