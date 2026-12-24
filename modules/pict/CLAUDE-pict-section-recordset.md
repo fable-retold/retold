@@ -62,7 +62,7 @@ For every registered RecordSet, these routes become available:
     "RecordSetType": "MeadowEndpoint",            // 'MeadowEndpoint' | 'Custom'
     "RecordSetMeadowEntity": "Book",              // Meadow entity to query (defaults to RecordSet name)
     "RecordSetURLPrefix": "/1.0/",                // Meadow base URL — defaults to '/1.0/'
-    "RecordSetDefaultFilter": "FBV~Status~EQ~active",  // pre-applied filter string (composes with user filters)
+    "RecordSetDefaultFilter": "FBV~Status~EQ~active",  // filter string of the list until somebody searches; a default, not a limit
 
     // Dashboard wiring
     "RecordSetDashboardManifestOnly": true,       // if true, don't auto-generate columns from schema
@@ -98,9 +98,11 @@ All of these are off by default. Set them in the pict settings for the whole app
 |---|---|---|
 | `RecordSetRejectRefusedWrites` | app or recordset | A save, create or delete that the API refuses counts as failed: the form stays open and a toast says why. Without it the pages carry on as if the write had worked. |
 | `RecordSetReadFreshRecord` | app or recordset | The record page reads from the server every time, and the form works on a copy. Use it together with `RecordSetRejectRefusedWrites`. |
-| `RecordSetEscapeText` | app | Record text is shown as text on every page of the module (everywhere since 1.28.1), and a filter in a link takes its templates and its input from the app. Without it, markup in a record or a link is drawn and a script in it runs. A template of your own follows it with `{~RecordText:D:Record.Payload.Title~}` in place of `{~D:Record.Payload.Title~}`; inside a script or as a whole address that is [not enough](pict-section-recordset/README.md#templates-of-your-own). |
+| `RecordSetEscapeText` | app | Record text is shown as text on every page of the module (everywhere since 1.28.1), and a template in the value of a filter is evaluated only when the filter is in the configuration. Without it, markup in a record is drawn and a script in it runs. A template of your own follows it with `{~RecordText:D:Record.Payload.Title~}` in place of `{~D:Record.Payload.Title~}`; inside a script or as a whole address that is [not enough](pict-section-recordset/README.md#templates-of-your-own). |
 | `RecordSetSkipRouteResolveOnAdd` | app | The app itself opens the address it was started at, for example after a sign-in. Set `RouterSkipRouteResolveOnAdd` too, and call `navigateCurrent()` when the app is ready. |
 | `RecordSetReadSuppressEditButton`, `RecordSetReadSuppressDeleteButton` | app or recordset | Hide the record page's buttons. The server still has to refuse the writes. |
+
+**Links with filters (every app, since 1.28.2, no option).** A filter in an address only decides what to look for. Its templates and its input come from the recordset's own filters, matched by `FilterKey` and `ClauseKey`, and a label keeps its markup only when one of these filters has the same label, because anybody can write a link. So a filter that only code adds loses its markup, its templates and its input when the page is reloaded: put it into the `FilterCriteria` of the pict settings too, under any name. In a value from a link, each character that could begin a tag, a template or a script becomes one that looks like it (`<b>` is `＜b>` on the page and in `_ActiveFilterState`), but a quote stays a quote. So in a filter view or a filter template of your own, write a value with `{~PRSP-Text:D:Record.Value~}` in the quotes of an attribute and with `{~PRSP-ScriptArgument:D:Record.Value~}`, without quotes, in a script. For an export, let the recordset's provider apply the filters that are on, with `getRecords({ RecordSet: 'Book', FilterString: tmpFilterString, Offset: 0, PageSize: 1000 })`, where the `FilterString` is the one that `onBeforeRenderList()` gets: it asks for the text of the link, and code that reads the filters itself asks for the look-alikes. The [README](pict-section-recordset/README.md#links-with-filters) has the details.
 
 A new app should set the first three. Production apps use this module as it is: a change to it goes behind an option like these, off by default and described in the README.
 
@@ -230,7 +232,7 @@ Example pre-filter (used in `RecordSetDefaultFilter`):
 FBV~Type~EQ~AggregatedDashboardData~FBV~AppHash~EQ~walbec-moisture-daily~FBV~IDCustomer~EQ~182~FSF~CreateDate~ASC~0
 ```
 
-User filters compose **on top** of `RecordSetDefaultFilter` — the user can't bypass it, so it's the right place for security/scope constraints.
+The list uses `RecordSetDefaultFilter` together with the filters in its bar, until somebody types into the search box or opens an address with `/FilteredTo/`: that takes its place. The dashboard and the bulk delete page do not use it. So it is a default, not a limit. A limit on what somebody may see belongs on the server.
 
 ## Filter types
 
