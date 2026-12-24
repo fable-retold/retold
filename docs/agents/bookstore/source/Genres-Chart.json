@@ -1,0 +1,30 @@
+{
+	"Scope": "Genres",
+	"Sections":
+	[
+		{
+			"Hash": "Genres",
+			"Name": "Books by genre",
+			"Solvers": ["GenresTotal = SUM(Genres[].Books)"],
+			"MetaTemplates": [{ "HashPostfix": "-Template-Group-Prefix", "Template": "<div>" }]
+		}
+	],
+	"Descriptors":
+	{
+		"Total": { "Name": "Books in all", "Hash": "GenresTotal", "DataType": "PreciseNumber", "PictForm": { "Section": "Genres", "Row": 1, "Width": 12, "InputType": "PreciseNumberReadOnly" } },
+		"Chart":
+		{
+			"Name": "Books",
+			"Hash": "GenresChart",
+			"DataType": "Object",
+			"PictForm":
+			{
+				"Section": "Genres", "Row": 2, "Width": 12,
+				"InputType": "Chart",
+				"ChartType": "bar",
+				"ChartLabelsSolver": "OBJECTKEYSTOARRAY(AGGREGATIONHISTOGRAMBYOBJECT(Genres, \"Genre\", \"Books\"))",
+				"ChartDatasetsSolvers": [{ "Label": "Books", "DataSolver": "OBJECTVALUESTOARRAY(AGGREGATIONHISTOGRAMBYOBJECT(Genres, \"Genre\", \"Books\"))" }]
+			}
+		}
+	}
+}

@@ -1,0 +1,73 @@
+{
+	"Product": "Bookstore",
+	"RouterSkipRouteResolveOnAdd": true,
+	"RecordSetSkipRouteResolveOnAdd": true,
+	"RecordSetRejectRefusedWrites": true,
+	"RecordSetReadFreshRecord": true,
+	"RecordSetEscapeText": true,
+	"NavigationGraph":
+	[
+		{
+			"Name": "Shop",
+			"Children":
+			[
+				{ "Name": "Home", "Route": "#/Home", "Description": "The newest books" },
+				{ "Name": "Books", "Route": "#/PSRS/Book/List", "Description": "Find and change books" },
+				{ "Name": "New book", "Route": "#/PSRS/Book/Create", "Description": "Add a book to the shop" },
+				{ "Name": "Quote", "Route": "#/Quote", "Description": "Work out the price of an order" },
+				{ "Name": "Genres", "Route": "#/Genres", "Description": "How many books of each genre" }
+			]
+		}
+	],
+	"DefaultRecordSetConfigurations":
+	[
+		{
+			"RecordSet": "Book",
+			"Title": "Books",
+			"RecordSetType": "MeadowEndpoint",
+			"RecordSetMeadowEntity": "Book",
+			"RecordSetURLPrefix": "/1.0/",
+			"SearchFields": ["Title", "Genre"],
+			"QuickFilters": ["Title", "Genre", { "Field": "CreateDate", "Label": "Added" }],
+			"RecordSetListColumnChooser": true,
+			"RecordSetListColumns":
+			[
+				{ "Key": "Title", "DisplayName": "Title" },
+				{ "Key": "Genre", "DisplayName": "Genre" },
+				{ "Key": "PublicationYear", "DisplayName": "Year", "DefaultHidden": true }
+			],
+			"RecordSetReadManifestOnly": true,
+			"RecordSetReadDefaultManifestView": "Book-Form",
+			"RecordSetCreateManifestOnly": true,
+			"RecordSetCreateDefaultManifest": "Book-Form"
+		}
+	],
+	"Manifests":
+	{
+		"Book-Form":
+		{
+			"Form": "Book-Form",
+			"Scope": "Book-Form",
+			"Sections":
+			[
+				{
+					"Hash": "BookFields",
+					"Name": "About the book",
+					"Groups": [{ "Hash": "Fields", "Layout": "VerticalRecord" }],
+					"MetaTemplates":
+					[
+						{ "HashPostfix": "-Template-Group-Prefix", "Template": "<div>" },
+						{ "HashPostfix": "-VerticalTemplate-Input-InputType-ReadOnly", "Template": "<div class=\"pict-form-vertical-input\"><span>{~D:Record.Name~}:</span> <input type=\"{~D:Record.PictForm.ReadOnlyType~}\" disabled {~D:Record.Macro.InputFullProperties~}></div>" }
+					]
+				}
+			],
+			"Descriptors":
+			{
+				"BookDetails.Title": { "Name": "Title", "Hash": "BookTitle", "DataType": "String", "PictForm": { "Section": "BookFields", "Group": "Fields", "Row": 1 } },
+				"BookDetails.Genre": { "Name": "Genre", "Hash": "BookGenre", "DataType": "String", "PictForm": { "Section": "BookFields", "Group": "Fields", "Row": 2 } },
+				"BookDetails.PublicationYear": { "Name": "Year", "Hash": "BookPublicationYear", "DataType": "Number", "PictForm": { "Section": "BookFields", "Group": "Fields", "Row": 3 } },
+				"BookDetails.StaffPick": { "Name": "Staff pick", "Hash": "BookStaffPick", "DataType": "Boolean", "PictForm": { "Section": "BookFields", "Group": "Fields", "Row": 4, "InputType": "Boolean", "ReadOnlyType": "checkbox" } }
+			}
+		}
+	}
+}

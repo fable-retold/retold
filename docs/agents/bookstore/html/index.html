@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bookstore</title>
+	<style id="PICT-CSS"></style>
+	<script src="./pict.min.js"></script>
+	<script src="./chart.umd.js"></script>
+	<script src="./bookstore.min.js"></script>
+</head>
+<body>
+	<!-- The sign-in form is drawn in the inner div. The shell takes its place after the sign-in. -->
+	<div id="Bookstore-App"><div id="Pict-Login-Container"></div></div>
+	<script>
+		Pict.safeOnDocumentReady(() => { Pict.safeLoadPictApplication(window.Bookstore, 1); });
+	</script>
+</body>
+</html>

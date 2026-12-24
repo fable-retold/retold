@@ -1,0 +1,21 @@
+{
+	"Scope": "Quote",
+	"Sections":
+	[
+		{
+			"Hash": "Order",
+			"Name": "Price of an order",
+			"Solvers": ["QuoteSubtotal = QuoteCopies * QuotePrice", "QuoteTotal = ROUND(QuoteSubtotal * (1 - (QuoteDiscount / 100)), 2)"],
+			"Groups": [{ "Hash": "OrderFields", "Layout": "VerticalRecord" }],
+			"MetaTemplates": [{ "HashPostfix": "-Template-Group-Prefix", "Template": "<div>" }]
+		}
+	],
+	"Descriptors":
+	{
+		"Copies": { "Name": "Copies", "Hash": "QuoteCopies", "DataType": "Number", "Default": 1, "PictForm": { "Section": "Order", "Group": "OrderFields", "Row": 1 } },
+		"Price": { "Name": "Price", "Hash": "QuotePrice", "DataType": "PreciseNumber", "Default": "19.99", "PictForm": { "Section": "Order", "Group": "OrderFields", "Row": 2 } },
+		"Discount": { "Name": "Discount %", "Hash": "QuoteDiscount", "DataType": "Number", "Default": 0, "PictForm": { "Section": "Order", "Group": "OrderFields", "Row": 3 } },
+		"Subtotal": { "Name": "Subtotal", "Hash": "QuoteSubtotal", "DataType": "PreciseNumber", "PictForm": { "Section": "Order", "Group": "OrderFields", "Row": 4, "InputType": "PreciseNumberReadOnly" } },
+		"Total": { "Name": "Total", "Hash": "QuoteTotal", "DataType": "PreciseNumber", "PictForm": { "Section": "Order", "Group": "OrderFields", "Row": 5, "InputType": "PreciseNumberReadOnly" } }
+	}
+}

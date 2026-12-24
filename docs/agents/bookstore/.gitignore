@@ -1,0 +1,8 @@
+node_modules/
+dist/
+bookstore.sqlite*
+.*quackage*
+.babelrc
+.browserslistrc*
+model/*
+!model/BookStore.mddl

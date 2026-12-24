@@ -1,0 +1,25 @@
+!User
+@IDUser
+%GUIDUser
+$LoginID 128
+$FullName 255
+
+!UserPassword
+@IDUserPassword
+#IDUser -> IDUser
+$PasswordHash 255
+
+!Book
+@IDBook
+%GUIDBook
+&CreateDate
+#CreatingIDUser -> IDUser
+&UpdateDate
+#UpdatingIDUser -> IDUser
+^Deleted
+&DeleteDate
+#DeletingIDUser -> IDUser
+$Title 200
+$Genre 128
+#PublicationYear
+^StaffPick
