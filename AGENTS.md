@@ -36,9 +36,9 @@ Read the page of a topic before you work on it. The pages are short.
 | Long or repeated work, with a record of each run | `ultravisor` | [repeatable-work](docs/agents/topics/repeatable-work.md) |
 | Converting images and documents | `orator-conversion`, `retold-sharp` | [files-and-media](docs/agents/topics/files-and-media.md) |
 | Building an app, putting it on a server | `quackage` | [build-and-package](docs/agents/topics/build-and-package.md) |
-| Pickers, comments, code editors, import, command line and more | many | [more-modules](docs/agents/topics/more-modules.md) |
+| Wizards, data import, checklists, boards, pickers, comments, media players, shortcuts, workflows, reports, command line and more | many | [more-modules](docs/agents/topics/more-modules.md) |
 
-Where to read about a module: `modules/<group>/<module>/` in this repository (README, `docs/`, `example_applications/`), or `node_modules/<module>/README.md` in an app. A module is missing in the table? Look through [all modules](docs/architecture/modules.md) before you say that there is none.
+Where to read about a module: `modules/<group>/<module>/` in this repository (README, `docs/`, `example_applications/`), or `node_modules/<module>/README.md` in an app. Nothing in the table fits? Look in [more modules](docs/agents/topics/more-modules.md), then search `Retold-Modules-Manifest.json`, which lists every module with a description. Only then say that there is none.
 
 ## Never write your own
 
