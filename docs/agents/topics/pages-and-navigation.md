@@ -23,13 +23,22 @@ The example is the app in [`docs/agents/bookstore/`](../bookstore/). [Start a ne
 		{
 			Hash: 'Bookstore-Home-Template',
 			Template: /*html*/`
-<h1>New books</h1>
-<ul>{~TS:Bookstore-Home-Row:AppData.Home.Books~}</ul>
-{~TS:Bookstore-Home-Empty:AppData.Home.EmptySlot~}
-<button type="button" onclick="{~P~}.views['Bookstore-Home'].load()">{~I:Refresh~} Refresh</button>`
+<div class="pict-ui-side-head">
+	<h1 class="pict-ui-title">New books</h1>
+	<button class="pict-ui-button" type="button" onclick="{~P~}.views['Bookstore-Home'].load()">{~I:Refresh~} Refresh</button>
+</div>
+{~TS:Bookstore-Home-Row:AppData.Home.Books~}
+{~TS:Bookstore-Home-Empty:AppData.Home.EmptySlot~}`
 		},
-		{ Hash: 'Bookstore-Home-Row', Template: /*html*/`<li>{~RecordText:D:Record.Title~} ({~D:Record.PublicationYear~})</li>` },
-		{ Hash: 'Bookstore-Home-Empty', Template: /*html*/`<p>There are no books yet.</p>` }
+		{
+			Hash: 'Bookstore-Home-Row',
+			Template: /*html*/`
+<a class="pict-ui-item" href="#/PSRS/Book/View/{~D:Record.GUIDBook~}">
+	<span class="pict-ui-item-name"><span>{~RecordText:D:Record.Title~}</span></span>
+	<span class="pict-ui-item-detail">{~RecordText:D:Record.Genre~} {~D:Record.PublicationYear~}</span>
+</a>`
+		},
+		{ Hash: 'Bookstore-Home-Empty', Template: /*html*/`<p class="pict-ui-empty">There are no books yet.</p>` }
 	],
 	Renderables:
 	[
@@ -99,7 +108,7 @@ So links and reloads work, with nothing to write in the views.
 
 ```json
 // source/Bookstore-Configuration.json
-				{ "Name": "Home", "Route": "#/Home", "Description": "The newest books" },
+				{ "Name": "Home", "Icon": "Home", "Route": "#/Home", "Description": "The newest books" },
 ```
 
 `pict-section-navigation` draws the menu from `NavigationGraph`, with search. The top level holds the groups, and their `Children` are the entries. It can also draw cards, a list or a command palette from the same graph. Do not build a menu in a template.

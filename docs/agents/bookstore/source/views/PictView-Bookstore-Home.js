@@ -11,13 +11,22 @@ const _ViewConfiguration =
 		{
 			Hash: 'Bookstore-Home-Template',
 			Template: /*html*/`
-<h1>New books</h1>
-<ul>{~TS:Bookstore-Home-Row:AppData.Home.Books~}</ul>
-{~TS:Bookstore-Home-Empty:AppData.Home.EmptySlot~}
-<button type="button" onclick="{~P~}.views['Bookstore-Home'].load()">{~I:Refresh~} Refresh</button>`
+<div class="pict-ui-side-head">
+	<h1 class="pict-ui-title">New books</h1>
+	<button class="pict-ui-button" type="button" onclick="{~P~}.views['Bookstore-Home'].load()">{~I:Refresh~} Refresh</button>
+</div>
+{~TS:Bookstore-Home-Row:AppData.Home.Books~}
+{~TS:Bookstore-Home-Empty:AppData.Home.EmptySlot~}`
 		},
-		{ Hash: 'Bookstore-Home-Row', Template: /*html*/`<li>{~RecordText:D:Record.Title~} ({~D:Record.PublicationYear~})</li>` },
-		{ Hash: 'Bookstore-Home-Empty', Template: /*html*/`<p>There are no books yet.</p>` }
+		{
+			Hash: 'Bookstore-Home-Row',
+			Template: /*html*/`
+<a class="pict-ui-item" href="#/PSRS/Book/View/{~D:Record.GUIDBook~}">
+	<span class="pict-ui-item-name"><span>{~RecordText:D:Record.Title~}</span></span>
+	<span class="pict-ui-item-detail">{~RecordText:D:Record.Genre~} {~D:Record.PublicationYear~}</span>
+</a>`
+		},
+		{ Hash: 'Bookstore-Home-Empty', Template: /*html*/`<p class="pict-ui-empty">There are no books yet.</p>` }
 	],
 	Renderables:
 	[

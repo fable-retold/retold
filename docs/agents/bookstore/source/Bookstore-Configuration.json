@@ -11,11 +11,11 @@
 			"Name": "Shop",
 			"Children":
 			[
-				{ "Name": "Home", "Route": "#/Home", "Description": "The newest books" },
-				{ "Name": "Books", "Route": "#/PSRS/Book/List", "Description": "Find and change books" },
-				{ "Name": "New book", "Route": "#/PSRS/Book/Create", "Description": "Add a book to the shop" },
-				{ "Name": "Quote", "Route": "#/Quote", "Description": "Work out the price of an order" },
-				{ "Name": "Genres", "Route": "#/Genres", "Description": "How many books of each genre" }
+				{ "Name": "Home", "Icon": "Home", "Route": "#/Home", "Description": "The newest books" },
+				{ "Name": "Books", "Icon": "FileText", "Route": "#/PSRS/Book/List", "Description": "Find and change books" },
+				{ "Name": "New book", "Icon": "Plus", "Route": "#/PSRS/Book/Create", "Description": "Add a book to the shop" },
+				{ "Name": "Quote", "Icon": "Spreadsheet", "Route": "#/Quote", "Description": "Work out the price of an order" },
+				{ "Name": "Genres", "Icon": "Folder", "Route": "#/Genres", "Description": "How many books of each genre" }
 			]
 		}
 	],

@@ -20,8 +20,8 @@ class BookstoreApplication extends libPictRecordSet.PictRecordSetApplication
 		this.pict.addProvider('Pict-Navigation', { NavigationGraph: this.pict.settings.NavigationGraph }, libPictSectionNavigation);
 
 		this.pict.addView('Pict-Section-Modal', libPictSectionModal.default_configuration, libPictSectionModal);
-		// Colors, light and dark mode. The choice of the user is kept in the browser.
-		this.pict.addProvider('Theme-Section', { ApplyDefault: 'pict-default', DefaultMode: 'system', Views: ['Button', 'Picker', 'ModeToggle', 'ScaleSelect'] }, libPictSectionTheme);
+		// Colors, light and dark mode, and the style: type, spacing, corners. The user's choice is kept in the browser.
+		this.pict.addProvider('Theme-Section', { ApplyDefault: 'pict-default', DefaultMode: 'system', Style: 'quiet', Views: ['Button', 'Picker', 'ModeToggle', 'ScaleSelect'] }, libPictSectionTheme);
 		this.pict.addView('Bookstore-Login', libLoginView.default_configuration, libLoginView);
 		this.pict.addView('Bookstore-Shell', libShellView.default_configuration, libShellView);
 		this.pict.addView('Bookstore-Home', libHomeView.default_configuration, libHomeView);
