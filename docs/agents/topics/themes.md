@@ -48,20 +48,22 @@ For your own views there are **building blocks**: classes that follow the style 
 
 The shell is made of them too. On a phone the menu and the page take turns: `data-show` on `pict-ui-work` says which of the two is there, and `showMenu()` in the shell changes it. [The page about styles](https://github.com/fable-retold/pict-section-theme/blob/main/docs/styles.md) has all building blocks, and shows how to make a style of your own.
 
-Some parts of other modules do not follow the style: the sign-in form, the menu, and the buttons of the record pages have a look of their own. Do not write CSS against that. The fix belongs in the modules.
+What the other modules draw follows the style by itself, since `pict-section-theme` 1.3.0: lists, record pages, forms, the sign-in, the menu and windows. It takes care of printing too. Do not write CSS for any of that. If something there looks wrong, the fix belongs in the modules.
 
 ## Your own CSS
 
-CSS belongs to the view, in `CSS` of its configuration. Write only what no building block does. Colors, spacing and corners are variables, so your part follows what the user chose:
+CSS belongs to the view, in `CSS` of its configuration. Write only what no building block does. Colors, spacing and corners are variables, so your part follows what the user chose. This is all the CSS of the starter app:
 
 ```javascript
 // source/views/PictView-Bookstore-Shell.js
-		:where(.pict-form-section :is(input:not([type=checkbox]), select, textarea)) { box-sizing: border-box; min-height: var(--theme-size-control);
-			padding: var(--theme-spacing-unit) var(--theme-field-padding); border: solid var(--theme-field-line); border-width: var(--theme-field-width);
-			border-radius: var(--theme-radius-field); background: var(--theme-field-background); color: inherit; }
+		.bookstore-shell { display: flex; flex-direction: column; height: 100dvh; }
+		.bookstore-side { padding: 0; }
+		.bookstore-page { flex: 1; overflow: auto; padding: calc(var(--theme-spacing-unit) * 4) calc(var(--theme-spacing-unit) * 6); }
+		.bookstore-menu { display: none; }
+		@media (max-width: 640px) { .bookstore-menu { display: inline-flex; } .bookstore-user { display: none; } }
 ```
 
-This gives the fields of all forms the look of `pict-ui-field`. `:where` keeps the rule weak, so a module can still style its own fields. The rules for `.pict-form-vertical-input` in the same file line the fields up. To change a building block in one place, put a class of your own next to it, like `bookstore-side` in the shell.
+It makes the frame as high as the window, gives the page some room, and shows the button for the menu on a phone. To change a building block in one place, put a class of your own next to it, like `bookstore-side`: it takes away the padding of `pict-ui-side`.
 
 The style colors the background, the text and the links of the page. An app without a style has to do that itself: background and text color of `body` together, and a color for links. Otherwise the modules turn dark and the page behind them stays white, also on the sign-in page.
 
@@ -73,7 +75,7 @@ You find the names of all variables in the browser: look at the style of `<html>
 |---|---|
 | `color: #333` | `color: var(--theme-color-text-primary, #333)` |
 | An own `dark` class or a switch in `localStorage` | `DefaultMode` and the button |
-| A CSS framework, or CSS of your own for buttons and lists | The building blocks `pict-ui-...` |
+| A CSS framework, or CSS of your own for buttons, lists, forms or printing | The style, and in your own views the building blocks `pict-ui-...` |
 | `padding: 12px`, `border-radius: 8px` | `calc(var(--theme-spacing-unit) * 3)`, `var(--theme-radius-control)` |
 | `style="..."` in templates | A class, and `CSS` in the view |
 | Overriding the CSS of a module to change its colors | A theme of your own |

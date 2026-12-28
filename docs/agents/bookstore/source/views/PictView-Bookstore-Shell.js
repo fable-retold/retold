@@ -12,14 +12,6 @@ const _ViewConfiguration =
 		.bookstore-page { flex: 1; overflow: auto; padding: calc(var(--theme-spacing-unit) * 4) calc(var(--theme-spacing-unit) * 6); }
 		.bookstore-menu { display: none; }
 		@media (max-width: 640px) { .bookstore-menu { display: inline-flex; } .bookstore-user { display: none; } }
-		/* On paper: the page alone, and all of it. */
-		@media print { .bookstore-shell { height: auto; } .bookstore-shell > .pict-ui-work { display: block; } .pict-ui-bar, .bookstore-side { display: none; } }
-		.pict-form-vertical-input { display: grid; grid-template-columns: 8em minmax(0, 24em); align-items: center; margin: calc(var(--theme-spacing-unit) * 2) 0; }
-		.pict-form-vertical-input > span:empty { display: none; }
-		.pict-form-vertical-input > input[type=checkbox] { justify-self: start; }
-		:where(.pict-form-section :is(input:not([type=checkbox]), select, textarea)) { box-sizing: border-box; min-height: var(--theme-size-control);
-			padding: var(--theme-spacing-unit) var(--theme-field-padding); border: solid var(--theme-field-line); border-width: var(--theme-field-width);
-			border-radius: var(--theme-radius-field); background: var(--theme-field-background); color: inherit; }
 	`,
 	Templates:
 	[
