@@ -88,21 +88,30 @@ The application adds the views and the router in its constructor, and the routes
 
 The third argument is the title of the browser tab. A route can have parameters: `/Shelf/:Name` gives the handler `pData.data.Name`.
 
-Routes must wait for the sign-in, because before it there is no place to draw a page. The option `SkipRouteResolveOnAdd: true` of the router does that. After the sign-in, the application draws the shell and then opens the address the user came with:
+Routes must wait for the sign-in, because before it there is no place to draw a page. The option `SkipRouteResolveOnAdd: true` of the router does that while routes are added, and its hook `before` when the address changes on the sign-in page:
+
+```javascript
+// source/Bookstore-Application.js
+		this.pict.providers.PictRouter.router.hooks(
+			{
+				before: (fOpen) => fOpen(this.pict.AppData.Session?.LoggedIn === true),
+				after: (pMatch) => this.pict.views['Bookstore-Shell'].markPage(pMatch)
+			});
+```
+
+The hooks must stand before the first route. After the sign-in, the application draws the shell and then opens the address the user came with:
 
 ```javascript
 // source/Bookstore-Application.js
 	showApplication()
 	{
 		this.pict.views['Bookstore-Shell'].render();
-		if (!this.pict.providers.PictRouter.navigateCurrent())
-		{
-			this.pict.providers.PictRouter.navigate('/Home');
-		}
+		// The address is in the history already. A second entry for it would take away the first press on Back.
+		this.pict.providers.PictRouter.navigate(window.location.hash.replace(/^#\/?/, '') || 'Home', { historyAPIMethod: 'replaceState' });
 	}
 ```
 
-So links and reloads work, with nothing to write in the views.
+So links, reloads and the Back button work, with nothing to write in the views.
 
 ## 3. The navigation entry
 
@@ -112,6 +121,8 @@ So links and reloads work, with nothing to write in the views.
 ```
 
 `pict-section-navigation` draws the menu from `NavigationGraph`, with search. The top level holds the groups, and their `Children` are the entries. It can also draw cards, a list or a command palette from the same graph. Do not build a menu in a template.
+
+The menu marks the page that is open. The hook `after` calls `markPage()` in the shell after every page, no matter how it was opened, and the menu finds the entry by the address. A record, or a list with a search, marks the list of its table. For a new page you write nothing.
 
 ## The shell
 
@@ -145,14 +156,14 @@ CSS goes into `CSS` in the view's configuration, with colors from `var(--theme-c
 | Wrong | Right |
 |---|---|
 | A second `.html` file for a new screen | A view, a route and a navigation entry |
-| Each screen checks the session | `showApplication()` runs only after the sign-in, and the server's guard refuses the rest |
+| Each screen checks the session | The router's hook `before` opens no page until the sign-in, and the server's guard refuses the rest |
 | `tmpHTML += '<li>' + pBook.Title + '</li>'` | `{~TS:Row-Template:AppData.Home.Books~}` |
 | HTML in `AppData` | Data in `AppData`, HTML in templates |
 | `document.getElementById('X').innerHTML = ...` | Change `AppData`, then `this.render()` |
 | `addEventListener` in `onAfterRender` | `onclick="{~P~}.views['My-View'].save()"` in the template |
 | Overriding `render()` | `onBeforeRender()` or `onAfterRender()`, with `return super...` at the end |
 | `window.location.hash = ...` in a view | `this.pict.providers.PictRouter.navigate('/Home')` |
-| An own `hashchange` listener or route table | `pict-router` |
+| An own `hashchange` listener or route table | `pict-router`. What has to happen after every page goes into its hook `after`, next to `markPage()` |
 | `window.confirm()` | `pict-section-modal` |
 
 ## More

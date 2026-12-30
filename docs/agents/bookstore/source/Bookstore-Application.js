@@ -17,6 +17,13 @@ class BookstoreApplication extends libPictRecordSet.PictRecordSetApplication
 
 		// Routes wait until showApplication(): before the sign-in there is no place to draw a page.
 		this.pict.addProvider('PictRouter', { SkipRouteResolveOnAdd: true, DefaultTitle: 'Bookstore' }, libPictRouter);
+		// `before` keeps every page closed until the sign-in, `after` lets the menu mark the page that was opened.
+		// The router gives them to the routes that come later, so they stand before them.
+		this.pict.providers.PictRouter.router.hooks(
+			{
+				before: (fOpen) => fOpen(this.pict.AppData.Session?.LoggedIn === true),
+				after: (pMatch) => this.pict.views['Bookstore-Shell'].markPage(pMatch)
+			});
 		this.pict.addProvider('Pict-Navigation', { NavigationGraph: this.pict.settings.NavigationGraph }, libPictSectionNavigation);
 
 		this.pict.addView('Pict-Section-Modal', libPictSectionModal.default_configuration, libPictSectionModal);
@@ -42,10 +49,8 @@ class BookstoreApplication extends libPictRecordSet.PictRecordSetApplication
 	showApplication()
 	{
 		this.pict.views['Bookstore-Shell'].render();
-		if (!this.pict.providers.PictRouter.navigateCurrent())
-		{
-			this.pict.providers.PictRouter.navigate('/Home');
-		}
+		// The address is in the history already. A second entry for it would take away the first press on Back.
+		this.pict.providers.PictRouter.navigate(window.location.hash.replace(/^#\/?/, '') || 'Home', { historyAPIMethod: 'replaceState' });
 	}
 
 	showQuote()

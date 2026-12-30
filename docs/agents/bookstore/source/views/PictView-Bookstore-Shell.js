@@ -52,6 +52,17 @@ class BookstoreShellView extends libPictView
 		return super.onAfterRender(pRenderable, pAddress, pRecord, pContent);
 	}
 
+	// The router calls this after every page. A record, or a list with a search, has no entry of its own: it marks the list of its table.
+	markPage(pMatch)
+	{
+		let tmpNavigation = this.pict.providers['Pict-Navigation'];
+		if (!tmpNavigation.setActiveByRoute('/' + pMatch.url) && pMatch.data?.RecordSet)
+		{
+			tmpNavigation.setActiveByRoute('/PSRS/' + pMatch.data.RecordSet + '/List');
+		}
+		this.pict.views['Navigation-Sidebar-Docked']?.syncActive();
+	}
+
 	// On a phone the menu and the page take turns. Every link leads back to the page.
 	showMenu(pIsShown)
 	{
