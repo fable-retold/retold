@@ -64,17 +64,16 @@ _Fable.log.info('Retold application started.');
 
 ## Testing
 
-Each module has its own test suite: `npm test` from any module directory. Most modules only need Node.js, but the Meadow data access modules require MySQL and MSSQL for their full test suites.
+Each module has its own test suite: `npm test` from any module directory. Most modules only need Node.js, but the Meadow data access modules require database servers for their full test suites, and `npm test` does not start them.
 
-Docker scripts in `modules/meadow/meadow/scripts/` manage disposable test containers on non-standard ports (MySQL 33306, MSSQL 31433) so they won't conflict with local databases.
+Docker scripts in `modules/meadow/meadow/scripts/` manage disposable test containers for MySQL, SQL Server, PostgreSQL, Oracle, MongoDB, Solr and DGraph. They use non-standard ports so they won't conflict with local databases.
 
 ```bash
 cd modules/meadow/meadow
 
 # Start databases, seed data, and run tests
-npm run test-mysql           # MySQL tests only
-npm run test-mssql           # MSSQL tests only
-npm run test-all-providers   # Both
+npm run test-all-providers   # All seven databases, full suite
+npm run test-mysql           # MySQL tests only (same for mssql, postgresql, oracle, mongodb, solr, dgraph)
 
 # Tear down when done
 npm run docker-cleanup
