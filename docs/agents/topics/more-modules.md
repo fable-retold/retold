@@ -92,6 +92,7 @@ Servers and tools:
 | Calls to other servers | The REST client in `fable` |
 | HTTPS in front of an app | `orator-ssl-proxy` |
 | A description of the API that people and agents can read | `orator-api-description` |
+| People stay signed in when the server restarts (PostgreSQL) | `orator-session-store` |
 | To give an AI agent access to the API (MCP) | `retold-mcp` |
 | A command line tool | `pict-service-commandlineutility` |
 | A script that runs once, with its own log | `choreographic` |

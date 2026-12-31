@@ -94,7 +94,7 @@ Give them to `instantiateServiceProvider('OratorAuthentication', { ... })`.
 | `MaskSessionIDs` | `false` | Set `true` in a new app. A session ID in a log lets the reader act as that user. |
 | `OAuthProviders` | none | Sign-in with Google, Microsoft and others. Set `ShowOAuthProviders` on the login view too. |
 
-Sessions live in the memory of the server. A restart signs everybody out, and two servers do not share them. If that is a problem, ask the human. Do not build a session store on your own.
+Sessions live in the memory of the server. A restart signs everybody out, and two servers do not share them. With PostgreSQL, `orator-session-store` keeps people signed in through a restart, for one server: see its README. If you need anything else, ask the human. Do not build a session store on your own.
 
 ## Tokens, for scripts and services
 

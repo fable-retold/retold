@@ -638,6 +638,18 @@
 					"Type": "library"
 				},
 				{
+					"Name": "orator-session-store",
+					"Path": "modules/orator/orator-session-store",
+					"Description": "In-memory session store for orator-authentication with PostgreSQL behind it, so a restart signs nobody out",
+					"GitHub": "https://github.com/fable-retold/orator-session-store",
+					"Documentation": false,
+					"RelatedModules": [
+						"orator-authentication",
+						"meadow-connection-postgresql"
+					],
+					"Type": "library"
+				},
+				{
 					"Name": "orator-ssl-proxy",
 					"Path": "modules/orator/orator-ssl-proxy",
 					"Description": "SSL-terminating reverse proxy with host-based routing, local CA, and Let's Encrypt support.",
