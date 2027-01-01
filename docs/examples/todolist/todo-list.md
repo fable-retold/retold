@@ -15,7 +15,7 @@ All four components share a single [Task data model](examples/todolist/todo-list
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.13+
 
 ### 1. Start the API Server
 

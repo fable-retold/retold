@@ -1,4 +1,4 @@
-FROM node:20-slim
+FROM node:22-slim
 
 LABEL maintainer="Retold <https://github.com/fable-retold/retold>"
 LABEL description="Retold Todo List Example -- API Server, Web Client, CLI, and Console TUI"

@@ -118,7 +118,7 @@ graph TB
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.13+
 
 ### 1. Start the API Server
 
